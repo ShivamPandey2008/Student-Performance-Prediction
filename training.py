@@ -10,6 +10,7 @@ from dataSet import WideAndDeepDataset
 
 from dataSet import WideAndDeepDataset
 
+# Import preprocessed training, validation and testing data
 from data_preprocessing import (
     X_wide_train, X_deep_train, y_train_tensor,
     X_wide_val, X_deep_val, y_val_tensor,
@@ -58,6 +59,8 @@ optimizer = optim.Adam(
     lr=0.001
 )
 
+
+# Function to train the model for one epoch
 def train_one_epoch(model, train_loader, criterion, optimizer):
     model.train()
     total_loss = 0.0
@@ -80,7 +83,7 @@ def train_one_epoch(model, train_loader, criterion, optimizer):
 
     return average_loss
 
-
+# Function to evaluate the model on validation data
 def validate_one_epoch(model, val_loader, criterion):
     model.eval()
     total_loss = 0.0
@@ -117,7 +120,7 @@ for epoch in range(epochs):
         f"Val Loss: {val_loss:.4f}"
     )
 
-
+# Function to evaluate the final model on test data
 def test_model(model, test_loader, criterion):
     model.eval()
     total_loss = 0.0
