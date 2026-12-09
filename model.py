@@ -1,9 +1,12 @@
-
-
 import torch
 import torch.nn as nn
 
-
+# Wide and Deep Neural Network architecture.
+# The model has two input branches:
+# 1. Wide branch: directly passes the original features.
+# 2. Deep branch: processes the features through multiple fully connected layers.
+# The outputs of both branches are concatenated and passed through a final
+# linear layer to generate one continuous prediction.
 class WideAndDeep(nn.Module):
     def __init__(self, n_features):
         super().__init__()
